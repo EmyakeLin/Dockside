@@ -30,10 +30,10 @@ Str toLinux(Str f) {
     f = QDir::fromNativeSeparators(f);
     return "/mnt/" + f.left(1).toLower() + f.mid(2);
 }
-bool validFolder(const Str& p) {
+bool validFolder(const Str& p, bool host) {
     QString f = QDir::fromNativeSeparators(p);
-    static QRegularExpression rx(R"re(^[CDEcde]:/[^,;"\x00-\x1f]*$)re");
-    if (!rx.match(f).hasMatch())
+    static QRegularExpression rx(R"re(^[A-Za-z]:/[^,;"\x00-\x1f]*$)re");
+    if (!rx.match(f).hasMatch() || (!host && !Str("CDE").contains(f[0].toUpper())))
         return false;
     for (auto s : f.mid(3).split('/'))
         if (s == ".." || s == ".")
@@ -172,18 +172,21 @@ bool AccountBook::valid(const Account& a) {
            QStringList{"ui", "api", "review", "host"}.contains(a.lane) &&
            QStringList{"codex", "agy"}.contains(a.provider) &&
            QList<int>{384, 512, 640, 768, 896}.contains(a.memory) &&
-           QStringList{"read", "project", "all"}.contains(a.access) && validFolder(a.folder) &&
+           QStringList{"read", "project", "all"}.contains(a.access) && validFolder(a.folder, a.host()) &&
            (!a.builtin() || a.google() == (a.id == "api"));
 }
 bool AccountBook::load(State& s) const {
     QFile f(file);
     if (!f.exists()) {
+        if (!QDir().mkpath(s.prefs.folder))
+            return false;
+        const auto containerFolder = validFolder(s.prefs.folder, false) ? s.prefs.folder : Str("E:/Agents/Files");
         s.accounts = {{"pc-codex", "Codex A", "codex", "host", s.prefs.folder, "project"},
                       {"pc-agy", "Antigravity", "agy", "host", s.prefs.folder, "project"},
                       {"pc-second", "Codex B", "codex", "host", s.prefs.folder, "project"},
-                      {"ui", "Codex A", "codex", "ui", s.prefs.folder, "all"},
-                      {"api", "Antigravity", "agy", "api", s.prefs.folder, "all"},
-                      {"review", "Codex B", "codex", "review", s.prefs.folder, "all"}};
+                      {"ui", "Codex A", "codex", "ui", containerFolder, "project"},
+                      {"api", "Antigravity", "agy", "api", containerFolder, "project"},
+                      {"review", "Codex B", "codex", "review", containerFolder, "project"}};
         return save(s);
     }
     if (!f.open(QIODevice::ReadOnly))

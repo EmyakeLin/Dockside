@@ -259,7 +259,7 @@ void Backend::open(const Account& a, Str mode, Str hold) {
         return;
     }
     if (mode != "proxy" && mode != "login" &&
-        (!validFolder(a.folder) || !QFileInfo(a.folder).isDir() || a.folder.contains(','))) {
+        (!validFolder(a.folder, a.host()) || !QFileInfo(a.folder).isDir())) {
         notify("请选择已存在的本地目录，路径中不能含逗号");
         return;
     }
@@ -278,6 +278,11 @@ void Backend::open(const Account& a, Str mode, Str hold) {
         n = hold;
     }
     if (a.host()) {
+        if (Native::binary(a.google()).isEmpty()) {
+            notify(a.google() ? "未找到 agy.exe，请先安装 Antigravity CLI"
+                              : "未找到 codex.exe，请先安装 Codex CLI");
+            return;
+        }
         n.clear();
         cmd = mode == "login" ? QStringList{"login"}
               : a.google()    ? QStringList{"--no-server"}
@@ -291,7 +296,7 @@ void Backend::open(const Account& a, Str mode, Str hold) {
     }
     auto pid = Native::terminal(cmd, a, token);
     if (!pid) {
-        notify("无法启动 Windows Terminal，请检查安装及路径中的分号");
+        notify("无法启动 Windows Terminal，请检查 wt.exe 是否可用");
         return;
     }
     state.sessions << Session{token, a.id, n, mode, a.folder, pid, QDateTime::currentSecsSinceEpoch(), 0};

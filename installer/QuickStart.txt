@@ -1,0 +1,13 @@
+﻿泊舟 Bozhou  ·  Windows x64
+
+从开始菜单打开「泊舟 Bozhou」。按 Ctrl+N 选择本机账号和工作目录，按 F5 刷新额度。
+启动终端前请安装 Windows Terminal，以及需要使用的 Codex CLI 或 Antigravity CLI。
+在 PowerShell 中可用 Get-Command wt.exe、Get-Command codex.exe、Get-Command agy.exe 检查命令。安装 CLI 后请重新启动泊舟。
+
+Codex A 和 Antigravity 使用当前 Windows 用户已有的登录配置。Codex B 和新建的本机 Codex 账号需要分别登录。使用账号详情中的“退出登录”会影响共用该配置的其他应用。
+本机是默认执行位置。Docker 仅适配已配置的 Ubuntu-24.04 和 /opt/worktree-lab。extras\bozhou.sh 是适配器，不会自动安装或启动 WSL、Docker、模型服务或代理。
+工作文件默认在安装目录下的 Files，配置和缓存位于 data，独立 Codex 登录目录位于 profiles。升级或卸载后这些目录都会保留。移交电脑前请先妥善处理登录数据。
+
+Bozhou uses a Chinese interface. Install Windows Terminal and your preferred CLI separately. Use Ctrl+N to open a session. Local Windows execution is the default. Docker support needs a preconfigured WSL deployment. Uninstalling keeps your work, settings and profiles.
+
+https://github.com/EmyakeLin/Bozhou

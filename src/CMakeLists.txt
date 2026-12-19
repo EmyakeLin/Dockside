@@ -10,7 +10,7 @@ target_compile_definitions(Bozhou PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _
 target_compile_options(Bozhou PRIVATE /utf-8 /permissive- /Zc:__cplusplus)
 target_precompile_headers(Bozhou PRIVATE prefix.h)
 set_target_properties(Bozhou PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/../app")
-add_executable(BozhouTerm terminal.cpp)
+add_executable(BozhouTerm terminal.cpp logo.rc)
 target_compile_definitions(BozhouTerm PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX UNICODE _UNICODE)
 target_compile_options(BozhouTerm PRIVATE /utf-8 /permissive-)
 set_target_properties(BozhouTerm PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/../app")

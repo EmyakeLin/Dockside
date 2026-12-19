@@ -140,7 +140,8 @@ qint64 Native::terminal(const QStringList& opts, const Account& account, const S
     if (exe.isEmpty())
         return 0;
     Str home = local && !account.primary() ? environment(account).value("CODEX_HOME") : "-";
-    auto dir = winPath(local && QFileInfo(account.folder).isDir() ? account.folder : "E:/Agents/Files");
+    auto dir = winPath(local && QFileInfo(account.folder).isDir() ? account.folder
+                                                                : QCoreApplication::applicationDirPath());
     auto safeName = account.name;
     safeName.replace(QRegularExpression(R"([;\"\x00-\x1f])"), "_");
     auto title = safeName + "   ·   " + (local ? "Windows" : "Docker") + "   #" + token.left(6);
@@ -173,7 +174,7 @@ void Transport::request(QStringList args, std::function<void(Reply)> then, bool 
             return;
         }
         p->setProcessEnvironment(Native::environment(*local));
-        p->setWorkingDirectory("E:/Agents/Files");
+        p->setWorkingDirectory(QCoreApplication::applicationDirPath());
         p->setProgram(exe);
         p->setArguments(args);
     } else {

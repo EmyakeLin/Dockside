@@ -279,7 +279,7 @@ double Desk::accountList(Canvas& c, double y, const QList<Account>& rows, bool b
         quota(x2, "5 小时");
         quota(x3, "每周");
         bool syncing = s.refreshing.contains(a.id);
-        Str status = a.hidden ? "已归档" : !a.issue.isEmpty() ? "上次记录" : a.status();
+        Str status = a.hidden ? "已归档" : !a.issue.isEmpty() ? (a.updated ? "上次记录" : "不可用") : a.status();
         auto color = !a.issue.isEmpty() ? orange : a.login == 1 && !a.hidden ? green : muted;
         if (syncing)
             c.spin({x4 + 5, cy});
@@ -474,8 +474,13 @@ double Desk::settings(Canvas& c, double y) {
         155);
     c.btn({end - 133, y + 12, 109, 36}, "编辑配置", "edit", {Op::Config}, "defaults", Light);
     y += 66;
-    row("shield", "本机 MCP", "沿用已有的目录权限，独立于手动窗口", 180);
-    c.btn({end - 147, y + 12, 123, 36}, "打开目录", "open", {Op::OpenFiles, "E:/Agents/MCP"}, "mcp", Light);
+    const bool hasMcp = QFileInfo("E:/Agents/MCP/server.py").isFile();
+    if (hasMcp)
+        row("shield", "本机 MCP", "沿用已有的目录权限，独立于手动窗口", 180);
+    else
+        row("shield", "本机数据", "账号偏好、额度缓存和窗口记录保存在本机", 180);
+    c.btn({end - 147, y + 12, 123, 36}, "打开目录", "open",
+          {Op::OpenFiles, hasMcp ? Str("E:/Agents/MCP") : QFileInfo(b.book.file).absolutePath()}, "data-folder", Light);
     y += 99;
     auto& v = s.prefs;
     heading("同步与外观", s.local ? 267 : 333);

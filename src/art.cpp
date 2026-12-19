@@ -267,4 +267,40 @@ QPixmap Theme::landscape(QSize size, double dpr) {
     print.setDevicePixelRatio(dpr);
     return print;
 }
+
+// Render the setup wizard from the same vector artwork as the desktop.
+// This path runs before opening the account store or starting a CLI.
+bool Theme::renderInstaller(const Str& folder) {
+    QSvgRenderer logo(QString(":/icons/brand.svg"));
+    if (!logo.isValid() || !QDir().mkpath(folder))
+        return false;
+    QImage mark(192, 192, QImage::Format_ARGB32_Premultiplied);
+    mark.fill(Qt::transparent);
+    QPainter stamp(&mark);
+    logo.render(&stamp, QRectF(10, 10, 172, 172));
+    stamp.end();
+
+    constexpr int scale = 3;
+    QImage cover(164 * scale, 314 * scale, QImage::Format_RGB32);
+    QPainter p(&cover);
+    p.setRenderHints(QPainter::Antialiasing | QPainter::TextAntialiasing | QPainter::SmoothPixmapTransform);
+    p.scale(scale, scale);
+    QLinearGradient sky(0, 0, 0, 144);
+    sky.setColorAt(0, QColor("#fff9fb"));
+    sky.setColorAt(1, QColor("#f6d6e2"));
+    p.fillRect(QRectF(0, 0, 164, 314), sky);
+    p.drawPixmap(-630, 126, landscape(QSize(1000, 188), scale));
+    QLinearGradient haze(0, 126, 0, 144);
+    haze.setColorAt(0, QColor("#f7dae5"));
+    haze.setColorAt(1, QColor(246, 214, 226, 0));
+    p.fillRect(QRectF(0, 126, 164, 18), haze);
+    logo.render(&p, QRectF(63, 26, 38, 38));
+    p.setPen(ink::accent);
+    p.setFont(font(22, 600));
+    p.drawText(QRectF(0, 68, 164, 32), Qt::AlignCenter, "泊 舟");
+    p.setFont(font(8, 600, true));
+    p.drawText(QRectF(0, 99, 164, 14), Qt::AlignCenter, "B  O  Z  H  O  U");
+    p.end();
+    return cover.save(folder + "/wizard.png") && mark.save(folder + "/mark.png");
+}
 } // namespace desk

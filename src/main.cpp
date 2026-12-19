@@ -1,4 +1,5 @@
 #include "desk.h"
+#include "version.h"
 #ifdef BOZHOU_CHECKS
 #include "checks.h"
 #endif
@@ -39,7 +40,10 @@ using namespace desk;
 int main(int argc, char** argv) {
     QApplication app(argc, argv);
     app.setApplicationName("Bozhou");
+    app.setApplicationVersion(BOZHOU_VERSION);
     auto args = app.arguments();
+    if (args.size() == 3 && args[1] == "--render-installer")
+        return Theme::renderInstaller(args[2]) ? 0 : 6;
     Backend backend;
 #ifdef BOZHOU_CHECKS
     if (args.contains("--icon")) {
@@ -87,6 +91,10 @@ int main(int argc, char** argv) {
         return w.capture(args[2], args[3]) ? 0 : 6;
     }
     if (!lock.tryLock(5)) {
+        if (lock.error() != QLockFile::LockFailedError) {
+            QMessageBox::critical(nullptr, "泊舟", "无法写入数据目录，请将泊舟安装在当前用户可写的目录。");
+            return 5;
+        }
         if (auto hw = FindWindowW(nullptr, L"泊舟")) {
             Native::focus(quintptr(hw));
             if (choice > 0)

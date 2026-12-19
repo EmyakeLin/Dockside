@@ -451,8 +451,9 @@ void Desk::open(Act a) {
             b.open(d.a, "attach", m->name);
         else {
             d.a.folder = QDir::fromNativeSeparators(path->text().trimmed());
-            if (!validFolder(d.a.folder) || !QFileInfo(d.a.folder).isDir()) {
-                say("请选择 C、D 或 E 盘中已存在的目录");
+            if (!validFolder(d.a.folder, d.a.host()) || !QFileInfo(d.a.folder).isDir()) {
+                say(d.a.host() ? "请选择现有的本地目录，路径中不能含逗号或分号"
+                               : "请选择 C、D 或 E 盘中已存在的目录");
                 return;
             }
             b.open(d.a, "window");
@@ -603,7 +604,7 @@ void Desk::dispatch(Act a) {
             present(Sheet::Assign, a.key);
         break;
     case Op::Config:
-        d.a = {nonce(12), "默认", "codex", "ui", s.prefs.folder, s.prefs.access, s.prefs.ram};
+        d.a = {nonce(12), "默认", "codex", s.local ? "host" : "ui", s.prefs.folder, s.prefs.access, s.prefs.ram};
         present(Sheet::Settings);
         break;
     case Op::Confirm:
@@ -619,7 +620,8 @@ void Desk::dispatch(Act a) {
             return;
         }
         if (!AccountBook::valid(d.a) || !QFileInfo(d.a.folder).isDir()) {
-            say("请选择 C、D 或 E 盘的现有目录，路径中不能含逗号或分号");
+            say(d.a.host() ? "请选择现有的本地目录，路径中不能含逗号或分号"
+                           : "请选择 C、D 或 E 盘的现有目录，路径中不能含逗号或分号");
             return;
         }
         if (sheet == Sheet::Settings) {

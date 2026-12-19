@@ -6,6 +6,7 @@
 !/LICENSE*
 !/docs/
 !/src/
+!/installer/
 
 # Never track local state inside an allowed directory either.
 **/.env*

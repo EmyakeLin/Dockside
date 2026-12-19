@@ -1,0 +1,23 @@
+Bozhou for Windows
+Source and build scripts: https://github.com/EmyakeLin/Bozhou
+Releases: https://github.com/EmyakeLin/Bozhou/releases
+
+Bozhou uses the Qt 6.8.3 shared libraries from The Qt Project.
+Qt is copyright The Qt Company Ltd. and other contributors. Qt Core, Gui,
+Widgets, Svg and the Windows platform plugin are used under the GNU Lesser
+General Public License version 3. The LGPL and GPL texts are included here.
+The shared Qt libraries can be replaced with compatible versions. Modification
+for personal use and reverse engineering for debugging those changes are
+permitted.
+
+Corresponding Qt source:
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtbase-everywhere-src-6.8.3.zip
+https://download.qt.io/archive/qt/6.8/6.8.3/submodules/qtsvg-everywhere-src-6.8.3.zip
+
+Qt acknowledgements and third-party software:
+https://doc.qt.io/qt-6.8/licenses-used-in-qt.html
+
+The Visual C++ runtime libraries are provided by Microsoft Corporation.
+The installer was created with Inno Setup by Jordan Russell and Martijn Laan.
+Simplified Chinese installer translation from the Inno Setup 6.7.3 repository:
+https://github.com/jrsoftware/issrc/blob/is-6_7_3/Files/Languages/Unofficial/ChineseSimplified.isl

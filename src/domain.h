@@ -91,7 +91,7 @@ struct Session {
     static Session parse(Json);
 };
 struct Settings {
-    Str folder = "E:/Agents/Files";
+    Str folder = QDir::cleanPath(QCoreApplication::applicationDirPath() + "/../Files");
     int ram = 896;
     int poll = 12;
     int quotaMinutes = 0;
@@ -128,7 +128,7 @@ Str clockTime(qint64 stamp);
 Str whenReset(qint64 stamp);
 Str winPath(QString);
 Str toLinux(QString);
-bool validFolder(const Str&);
+bool validFolder(const Str&, bool host = true);
 struct AccountBook {
     Str file;
     AccountBook(Str path = {});

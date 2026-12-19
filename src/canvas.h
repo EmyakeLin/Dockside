@@ -18,6 +18,7 @@ struct Theme {
     static QFont font(double px, int weight = 400, bool numeral = false);
     static double width(const Str&, int px = 14, int wt = 400);
     static QPixmap landscape(QSize size, double dpr);
+    static bool renderInstaller(const Str& folder);
 };
 class Canvas {
   public:
