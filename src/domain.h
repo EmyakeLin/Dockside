@@ -16,6 +16,7 @@ enum class Op {
     Login,
     Logout,
     Refresh,
+    ManageTools,
     NewWindow,
     Choose,
     Select,

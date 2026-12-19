@@ -1,5 +1,6 @@
 #include "desk.h"
 #include "version.h"
+#include "tools.h"
 #ifdef BOZHOU_CHECKS
 #include "checks.h"
 #endif
@@ -42,6 +43,10 @@ int main(int argc, char** argv) {
     app.setApplicationName("Bozhou");
     app.setApplicationVersion(BOZHOU_VERSION);
     auto args = app.arguments();
+    if (args.size() == 2 && args[1] == "--setup-tools")
+        return Toolchain::dialog(nullptr, true) ? 0 : 1;
+    if (args.size() == 2 && (args[1] == "--check-tools" || args[1] == "--setup-tools-silent"))
+        return Toolchain::unattended(args[1] == "--setup-tools-silent");
     if (args.size() == 3 && args[1] == "--render-installer")
         return Theme::renderInstaller(args[2]) ? 0 : 6;
     Backend backend;

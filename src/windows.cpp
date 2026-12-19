@@ -1,5 +1,5 @@
 #include "runtime.h"
-#include <appmodel.h>
+#include "tools.h"
 namespace desk {
 QStringList Native::base() {
     return {"-d", "Ubuntu-24.04", "--cd", "/opt/worktree-lab", "--exec", "/opt/worktree-lab/bozhou.sh"};
@@ -91,33 +91,7 @@ void Native::tile(QList<quintptr> handles) {
     }
 }
 Str Native::binary(bool google) {
-    auto name = google ? "agy.exe" : "codex.exe";
-    Str executable = QStandardPaths::findExecutable(name);
-    if (!executable.isEmpty())
-        return winPath(executable);
-    if (google) {
-        auto v = qEnvironmentVariable("LOCALAPPDATA") + "/agy/bin/agy.exe";
-        return QFileInfo(v).isFile() ? winPath(v) : Str{};
-    }
-    auto family = L"OpenAI.Codex_2p2nqsd0c76g0";
-    UINT32 count = 0, len = 0;
-    if (GetPackagesByPackageFamily(family, &count, nullptr, &len, nullptr) == ERROR_INSUFFICIENT_BUFFER) {
-        std::vector<wchar_t> buffer(len);
-        std::vector<PWSTR> names(count);
-        if (GetPackagesByPackageFamily(family, &count, names.data(), &len, buffer.data()) ==
-            ERROR_SUCCESS) {
-            for (auto n : names) {
-                wchar_t dir[4096];
-                UINT32 size = 4096;
-                if (GetPackagePathByFullName(n, &size, dir) == ERROR_SUCCESS) {
-                    auto v = Str::fromWCharArray(dir) + "\\app\\resources\\codex.exe";
-                    if (QFileInfo(v).exists())
-                        return v;
-                }
-            }
-        }
-    }
-    return {};
+    return Toolchain::executable(google ? Tool::Antigravity : Tool::Codex);
 }
 QProcessEnvironment Native::environment(const Account& a) {
     auto env = QProcessEnvironment::systemEnvironment();
@@ -132,9 +106,9 @@ QProcessEnvironment Native::environment(const Account& a) {
     return env;
 }
 qint64 Native::terminal(const QStringList& opts, const Account& account, const Str& token) {
-    auto wt = QStandardPaths::findExecutable("wt.exe");
+    auto wt = Toolchain::executable(Tool::Terminal);
     if (wt.isEmpty())
-        wt = qEnvironmentVariable("LOCALAPPDATA") + "/Microsoft/WindowsApps/wt.exe";
+        return 0;
     auto local = account.host();
     auto exe = local ? binary(account.google()) : systemFile("wsl.exe");
     if (exe.isEmpty())

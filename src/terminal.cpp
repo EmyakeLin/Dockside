@@ -27,6 +27,37 @@ static std::wstring quoted(const std::wstring& v) {
     return out + L"\"";
 }
 
+// Only the interactive child inherits these changes. Leave redirected output
+// and the desktop app's background JSON probes alone.
+static bool enableVT(DWORD stream) {
+    auto h = GetStdHandle(stream);
+    DWORD mode = 0;
+    return GetConsoleMode(h, &mode) &&
+           SetConsoleMode(h, mode | ENABLE_PROCESSED_OUTPUT | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+}
+
+static void configureConsole() {
+    const bool output = enableVT(STD_OUTPUT_HANDLE);
+    enableVT(STD_ERROR_HANDLE);
+    if (!output)
+        return;
+    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8);
+    for (auto name : {L"NO_COLOR", L"NODE_DISABLE_COLORS"})
+        SetEnvironmentVariableW(name, nullptr);
+    // Don't force colour into programs that decide based on their own pipes.
+    for (auto name : {L"FORCE_COLOR", L"CLICOLOR_FORCE", L"RUST_LOG_STYLE"}) {
+        wchar_t value[32]{};
+        const auto n = GetEnvironmentVariableW(name, value, 32);
+        if (n < 32 &&
+            (!n || !wcscmp(value, L"0") || !_wcsicmp(value, L"false") || !_wcsicmp(value, L"never")))
+            SetEnvironmentVariableW(name, nullptr);
+    }
+    SetEnvironmentVariableW(L"TERM", L"xterm-256color");
+    SetEnvironmentVariableW(L"COLORTERM", L"truecolor");
+    SetEnvironmentVariableW(L"CLICOLOR", L"1");
+}
+
 int wmain(int argc, wchar_t** argv) {
 
     if (argc < 5)
@@ -38,6 +69,7 @@ int wmain(int argc, wchar_t** argv) {
     auto stop = CreateEventW(nullptr, TRUE, FALSE, key.c_str());
     if (!stop || GetLastError() == ERROR_ALREADY_EXISTS)
         return 3;
+    configureConsole();
     if (std::wstring(argv[2]) != L"-")
         SetEnvironmentVariableW(L"CODEX_HOME", argv[2]);
     for (auto k : {L"CODEX_THREAD_ID", L"CODEX_CI", L"CODEX_INTERNAL_ORIGINATOR_OVERRIDE",

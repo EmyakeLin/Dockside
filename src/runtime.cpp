@@ -6,7 +6,7 @@ QStringList Backend::args(const Account& a, Str verb, Str token) {
 Str Backend::error(int c) {
     switch (c) {
     case 29:
-        return "本机 CLI 不可用，请检查安装";
+        return "本机 CLI 不可用，请前往设置检测与安装";
     case 30:
         return "Docker 尚未就绪，请检查 Ubuntu 与 Docker 服务";
     case 32:
@@ -279,8 +279,8 @@ void Backend::open(const Account& a, Str mode, Str hold) {
     }
     if (a.host()) {
         if (Native::binary(a.google()).isEmpty()) {
-            notify(a.google() ? "未找到 agy.exe，请先安装 Antigravity CLI"
-                              : "未找到 codex.exe，请先安装 Codex CLI");
+            notify(a.google() ? "未找到 Antigravity CLI，请前往设置 → 检测与安装"
+                              : "未找到 Codex CLI，请前往设置 → 检测与安装");
             return;
         }
         n.clear();
@@ -296,7 +296,7 @@ void Backend::open(const Account& a, Str mode, Str hold) {
     }
     auto pid = Native::terminal(cmd, a, token);
     if (!pid) {
-        notify("无法启动 Windows Terminal，请检查 wt.exe 是否可用");
+        notify("无法启动 Windows Terminal，请前往设置 → 检测与安装");
         return;
     }
     state.sessions << Session{token, a.id, n, mode, a.folder, pid, QDateTime::currentSecsSinceEpoch(), 0};

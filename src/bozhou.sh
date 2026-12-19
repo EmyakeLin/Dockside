@@ -57,7 +57,8 @@ tool=(codex --no-daemon --sandbox workspace-write)
 if [[ "$access" == all ]]; then tool+=(--add-dir /mnt/c --add-dir /mnt/d --add-dir /mnt/e); fi
 if [[ "$access" == read ]]; then tool=(codex --no-daemon --sandbox read-only); fi
 if [[ "$kind" == agy ]]; then tool=(agy --no-server); fi
-if [[ "$action" == attach ]]; then exec docker exec -it "$name" "${tool[@]}"; fi
+colors=(-e TERM=xterm-256color -e COLORTERM=truecolor -e CLICOLOR=1)
+if [[ "$action" == attach ]]; then exec docker exec -it "${colors[@]}" "$name" "${tool[@]}"; fi
 if [[ "$action" =~ ^(login|probe|logout)$ ]]; then dir=/mnt/e/Agents/Files; access=read; ram=640; fi
 [[ "$dir" =~ ^/mnt/[cde](/|$) && "$dir" != *","* && "$dir" != *$'\n'* && "$dir" != *'"'* && -d "$dir" ]] || exit 33
 resolved=$(realpath -e -- "$dir")
@@ -67,7 +68,11 @@ if [[ "$account" =~ ^(ui|api|review)$ ]]; then docker volume inspect "$volume" >
 args=(--rm --init --pull never --name "$name" --user 1000:1000 --read-only --cap-drop ALL --security-opt no-new-privileges --memory "${ram}m" --memory-swap "${ram}m" --pids-limit 512 --tmpfs /tmp:rw,mode=1777,size=384m --log-driver none
 --label com.docker.compose.project=worktree-lab --label "com.docker.compose.service=$lane" --label com.docker.compose.oneoff=True --label "io.bozhou.kind=$action" --label "io.bozhou.account=$account" --label "io.bozhou.provider=$kind" --label "io.bozhou.access=$access"
 --network "container:worktree-lab-net-$lane-1" --mount "type=volume,src=$volume,dst=/home/node" --mount "type=bind,src=$PWD/resolv.conf,dst=/etc/resolv.conf,readonly" --workdir /workspace
--e HOME=/home/node -e LANG=C.UTF-8 -e TERM=xterm-256color)
+-e HOME=/home/node -e LANG=C.UTF-8)
+case "$action" in
+  window|hold|login) args+=("${colors[@]}") ;;
+  *) args+=(-e TERM=xterm-256color) ;;
+esac
 ro=
 if [[ "$access" == read ]]; then ro=,readonly; fi
 args+=(--mount "type=bind,src=$resolved,dst=/workspace$ro")

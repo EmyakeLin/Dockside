@@ -1,13 +1,18 @@
 ﻿泊舟 Bozhou  ·  Windows x64
 
-从开始菜单打开「泊舟 Bozhou」。按 Ctrl+N 选择本机账号和工作目录，按 F5 刷新额度。
-启动终端前请安装 Windows Terminal，以及需要使用的 Codex CLI 或 Antigravity CLI。
-在 PowerShell 中可用 Get-Command wt.exe、Get-Command codex.exe、Get-Command agy.exe 检查命令。安装 CLI 后请重新启动泊舟。
+首次安装
+保留「自动检测并安装」选项。泊舟会复用本机可用的 Windows Terminal、Codex CLI 和 Antigravity CLI，仅从各自的官方源下载缺少的组件。三项都缺少时约需下载 545 MB，建议预留 1.5 GB 磁盘空间。下载后自动核对 SHA-256。工具安装在泊舟的 runtime 目录，不修改系统 PATH。
+如果跳过、取消或下载失败，打开「设置 → 运行依赖 → 检测与安装」，勾选需要的工具后重试。本机使用至少需要 Windows Terminal 和一个对应的 CLI。
 
-Codex A 和 Antigravity 使用当前 Windows 用户已有的登录配置。Codex B 和新建的本机 Codex 账号需要分别登录。使用账号详情中的“退出登录”会影响共用该配置的其他应用。
-本机是默认执行位置。Docker 仅适配已配置的 Ubuntu-24.04 和 /opt/worktree-lab。extras\bozhou.sh 是适配器，不会自动安装或启动 WSL、Docker、模型服务或代理。
-工作文件默认在安装目录下的 Files，配置和缓存位于 data，独立 Codex 登录目录位于 profiles。升级或卸载后这些目录都会保留。移交电脑前请先妥善处理登录数据。
+登录和开窗
+从开始菜单打开「泊舟 Bozhou」，进入「账号池」，选择账号并点击「登录」。按终端提示在浏览器中完成授权，按 F5 刷新额度。按 Ctrl+N 选择本机账号和工作目录。
+Codex A 和 Antigravity 使用当前 Windows 用户的 CLI 登录配置。Codex B 和新建的本机 Codex 账号分别登录。「退出登录」会影响共用该配置的其他应用。
+会话使用 Windows Terminal 原生渲染，支持 ANSI、256 色和 RGB 真彩色。升级后请重新打开终端窗口，实际配色由所选终端配置与各 CLI 决定。
 
-Bozhou uses a Chinese interface. Install Windows Terminal and your preferred CLI separately. Use Ctrl+N to open a session. Local Windows execution is the default. Docker support needs a preconfigured WSL deployment. Uninstalling keeps your work, settings and profiles.
+存储和卸载
+工作文件默认在安装目录下的 Files，配置和缓存位于 data，独立 Codex 登录目录位于 profiles。升级或卸载后这些目录都会保留。移交电脑前请妥善处理登录数据。请勿在 runtime 组件目录下存放工作文件，卸载会移除泊舟管理的版本目录，保留原有的系统工具。
+本机是默认执行位置。Docker 仅适配已配置的 Ubuntu-24.04 和 /opt/worktree-lab。extras\bozhou.sh 是适配器，不会自动安装 WSL、Docker、模型服务或代理。
+
+The app interface is in Chinese. Setup downloads only missing tools and verifies their SHA-256 hashes. Retry from 设置 → 运行依赖 → 检测与安装. Sign in from 账号池 → 登录, then press Ctrl+N. Windows Terminal renders colors using its profile. Reopen sessions after upgrading. Docker requires a separate WSL deployment. Uninstalling preserves work, settings, profiles and system-wide tools.
 
 https://github.com/EmyakeLin/Bozhou

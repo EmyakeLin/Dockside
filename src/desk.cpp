@@ -1,4 +1,5 @@
 #include "desk.h"
+#include "tools.h"
 namespace desk {
 using namespace ink;
 Desk::Desk(Backend& backend) : b(backend), s(b.state) {
@@ -471,6 +472,11 @@ void Desk::dispatch(Act a) {
     animation.setInterval(16);
     QToolTip::hideText();
     switch (a.op) {
+    case Op::ManageTools:
+        Toolchain::dialog(this, false);
+        if (s.local)
+            b.sync();
+        break;
     case Op::WinMin:
         showMinimized();
         break;

@@ -454,7 +454,10 @@ double Desk::settings(Canvas& c, double y) {
         c.label({x + 61, y + 5, w - 90 - a, 26}, name, 14, text, 600);
         c.label({x + 61, y + 31, w - 90 - a, 22}, subline, 12, muted);
     };
-    heading("连接与存储", 268);
+    heading("连接与存储", 334);
+    row("chip", "运行依赖", "Windows Terminal、Codex CLI 与 Antigravity CLI", 178);
+    c.btn({end - 151, y + 12, 127, 36}, "检测与安装", "refresh", {Op::ManageTools}, "tools", Light);
+    y += 66;
     if (s.local) {
         row("monitor", "Windows 本机执行", "新建窗口直接调用 Windows CLI，使用本机网络和工具链");
         c.btn({end - 165, y + 12, 141, 36}, "切换到容器", "cube", {Op::Environment}, "use-docker", Light);
