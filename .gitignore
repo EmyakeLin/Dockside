@@ -1,0 +1,27 @@
+# Keep the installation, login profiles, caches and local notes out of Git.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE*
+!/docs/
+!/src/
+
+# Never track local state inside an allowed directory either.
+**/.env*
+**/profiles/
+**/data/
+**/build/
+**/accounts.json
+**/auth.json
+**/*.key
+**/*.pem
+**/*.log
+**/*.user
+**/*.pdb
+**/*.exe
+**/*.dll
+**/*.zip
+**/.vs/
+**/.vscode/
+**/CMakeUserPresets.json
