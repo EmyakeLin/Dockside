@@ -1,8 +1,8 @@
-# 泊舟 · Bozhou
+# 泊舟 · Dockside
 
 在 Windows 上集中管理 Codex 和 Antigravity 的账号、额度与终端窗口。泊舟默认在宿主机执行命令，使用 Windows Terminal 打开会话。界面由 C++20 和 Qt 6 Widgets 绘制，山水主图随窗口尺寸重新生成。
 
-**[下载 Windows x64 安装包 · v0.2.0](https://github.com/EmyakeLin/Bozhou/releases/download/v0.2.0/Bozhou-Setup-0.2.0-x64.exe)**　[所有版本](https://github.com/EmyakeLin/Bozhou/releases)　[SHA-256 校验文件](https://github.com/EmyakeLin/Bozhou/releases/download/v0.2.0/Bozhou-Setup-0.2.0-x64.exe.sha256)
+**[下载 Windows x64 安装包 · v0.2.0](https://github.com/EmyakeLin/Dockside/releases/download/v0.2.0/Bozhou-Setup-0.2.0-x64.exe)**　[所有版本](https://github.com/EmyakeLin/Dockside/releases)　[SHA-256 校验文件](https://github.com/EmyakeLin/Dockside/releases/download/v0.2.0/Bozhou-Setup-0.2.0-x64.exe.sha256)
 
 ![泊舟工作台，展示账号、分周期额度与窗口列表](docs/workbench.png)
 
@@ -44,8 +44,8 @@
 在 PowerShell 中执行以下命令，将 `QTDIR` 改为本机 Qt 目录。
 
 ```powershell
-git clone https://github.com/EmyakeLin/Bozhou.git
-Set-Location Bozhou
+git clone https://github.com/EmyakeLin/Dockside.git
+Set-Location Dockside
 $env:QTDIR = 'C:\Qt\6.8.3\msvc2022_64'
 .\src\build.cmd
 .\app\Bozhou.exe
