@@ -1,0 +1,148 @@
+{
+  "image": "worktree-worker:3",
+  "channels": [
+    "ui",
+    "api",
+    "review"
+  ],
+  "clients": {
+    "codex": {
+      "name": "Codex",
+      "quota": "openai",
+      "window": [
+        "codex",
+        "--no-daemon"
+      ],
+      "status": [
+        "codex",
+        "login",
+        "status"
+      ],
+      "login": [
+        "codex",
+        "login"
+      ],
+      "logout": [
+        "codex",
+        "logout"
+      ],
+      "probe": [
+        "codex",
+        "app-server",
+        "--stdio"
+      ],
+      "sandbox": [
+        "--sandbox",
+        "{scope}"
+      ],
+      "add_root": [
+        "--add-dir",
+        "{root}"
+      ],
+      "host": [
+        "--disable",
+        "shell_snapshot"
+      ],
+      "callback": 1455,
+      "ask": [
+        "codex",
+        "exec",
+        "{schema_args}",
+        "--skip-git-repo-check",
+        "--ephemeral",
+        "--color",
+        "never",
+        "-"
+      ],
+      "schema": [
+        "--output-schema",
+        "{file}"
+      ],
+      "environment": "/home/node/.codex/AGENTS.md",
+      "code_host": [
+        "--disable",
+        "shell_snapshot",
+        "-c",
+        "mcp_servers.bozhou_code={command=\"/usr/bin/python3\",args=[\"-I\",\"-B\",\"/opt/dockside/code_tools.py\"],startup_timeout_sec=12,tool_timeout_sec=40}"
+      ]
+    },
+    "agy": {
+      "name": "Antigravity",
+      "quota": "google",
+      "window": [
+        "agy",
+        "--no-server"
+      ],
+      "status": [
+        "agy",
+        "login",
+        "--status"
+      ],
+      "login": [
+        "agy",
+        "login",
+        "--no-browser"
+      ],
+      "logout": [
+        "agy",
+        "logout"
+      ],
+      "probe": [
+        "agy",
+        "usage",
+        "--json"
+      ],
+      "host": [
+        "--settings",
+        "{\"permissions\":{\"allow\":[\"command(*)\"]}}"
+      ],
+      "ask": [
+        "agy",
+        "{schema_args}",
+        "--no-server",
+        "--disable-slash-commands",
+        "--print-timeout",
+        "460s",
+        "--mode",
+        "{mode}",
+        "--print",
+        "{prompt}"
+      ],
+      "schema": [
+        "--json-schema",
+        "{schema}"
+      ],
+      "environment": "/home/node/.gemini/GEMINI.md",
+      "code_config": "/home/node/.gemini/config/mcp_config.json",
+      "code_host": [
+        "--settings",
+        "{\"permissions\":{\"allow\":[\"command(*)\",\"mcp(bozhou_code/search_code_symbols)\",\"mcp(bozhou_code/read_code_batch)\"]}}"
+      ]
+    }
+  },
+  "aliases": {
+    "codex_a": "ui",
+    "antigravity": "api",
+    "codex_b": "review"
+  },
+  "hostShells": {
+    "bash": {
+      "title": "Git Bash",
+      "path": "/usr/bin/bash",
+      "help": "Git Bash for Windows. Use Bash syntax with quoted Windows paths such as 'D:/Projects/My App'. Drive roots use C:/ or /c/. This is a Windows PC. Use installed Windows executables, not Linux package managers."
+    },
+    "powershell": {
+      "title": "PowerShell",
+      "path": "/usr/bin/pwsh",
+      "help": "Windows PowerShell 5.1 on the user's PC. Use Windows drive letters, PowerShell syntax, Get-Location and installed Windows executables. Use semicolons or explicit exit-code checks instead of &&."
+    }
+  },
+  "sourceServer": {
+    "command": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "/opt/dockside/code_tools.py"
+    ]
+  }
+}

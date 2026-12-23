@@ -4,6 +4,10 @@
 
 **[下载 Windows x64 安装包 · v0.2.0](https://github.com/EmyakeLin/Dockside/releases/download/v0.2.0/Bozhou-Setup-0.2.0-x64.exe)**　[所有版本](https://github.com/EmyakeLin/Dockside/releases)　[SHA-256 校验文件](https://github.com/EmyakeLin/Dockside/releases/download/v0.2.0/Bozhou-Setup-0.2.0-x64.exe.sha256)
 
+**[泊舟对话 · Windows x64](https://github.com/EmyakeLin/Dockside/releases/tag/chat-v0.1.0)**　[前端源码和使用说明](src/BozhouChat/)
+
+想在同一个图形窗口里使用 Codex 和 Antigravity，可以下载对话前端的完整 ZIP。它需要已配置的泊舟 Docker 运行环境和 WSL 中的 `/opt/worktree-lab/instance.py`，仅安装上面的 v0.2.0 管理端无法满足这个条件。
+
 ![泊舟工作台，展示账号、分周期额度与窗口列表](docs/workbench.png)
 
 *截图使用演示账号和模拟额度。*

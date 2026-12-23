@@ -1,0 +1,28 @@
+#include <windows.h>
+#include "version.h"
+
+1 ICON "logo.ico"
+1 VERSIONINFO
+ FILEVERSION BOZHOU_FILE_VERSION
+ PRODUCTVERSION BOZHOU_FILE_VERSION
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "EmyakeLin"
+            VALUE "FileDescription", "Bozhou Chat for Windows"
+            VALUE "FileVersion", BOZHOU_VERSION
+            VALUE "ProductName", "Bozhou Chat"
+            VALUE "ProductVersion", BOZHOU_VERSION
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
